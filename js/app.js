@@ -37,7 +37,7 @@ function draw(t = 0) {
 }
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches; let raf = 0;
 const loop = t => { if (earth && !flat) { raf = 0; return; } draw(t); raf = foe && !still ? requestAnimationFrame(loop) : 0; };
-const tintOf = n => n === sel ? 'rgba(214,52,30,.62)' : n === foe ? 'rgba(38,112,200,.62)' : foe && helpA.has(n) ? 'rgba(230,120,90,.42)' : foe && helpD.has(n) ? 'rgba(110,170,230,.42)' : null;
+const tintOf = n => n === sel ? 'rgba(214,52,30,.42)' : n === foe ? 'rgba(38,112,200,.46)' : foe && helpA.has(n) ? 'rgba(230,120,90,.32)' : foe && helpD.has(n) ? 'rgba(110,170,230,.34)' : null;
 const paint = () => { earth?.paint(tintOf); if ((!earth || flat) && !raf) raf = requestAnimationFrame(loop); };
 const landAt = q => shapes.some(f => d3.geoContains(f, q)), sizeOf = n => { const f = shapes.find(x => nameOf(x) === n); return f ? Math.max(0.4, Math.min(9, Math.sqrt(d3.geoArea(f)) * 57 * 0.24)) : 0.4; };
 const small = ['Singapore', 'Bahrain'], nameAt = q => small.find(n => d3.geoDistance(C[n].at, q) < 0.008) ?? (f => f && nameOf(f))(shapes.find(f => d3.geoContains(f, q)));

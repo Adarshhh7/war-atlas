@@ -7,7 +7,7 @@ export function createGlobe(host, { shapes, nameOf, isLand, onPick, onHover }) {
   Object.assign(ctl, { enablePan: false, enableDamping: true, dampingFactor: 0.08, minDistance: 135, maxDistance: 480, rotateSpeed: 0.5 });
   const globe = new ThreeGlobe({ animateIn: false }).globeImageUrl('tex/earth-blue-marble.jpg').bumpImageUrl('tex/earth-topology.png').showAtmosphere(true).atmosphereColor('#8fc7ff').atmosphereAltitude(0.17)
     .polygonsData(shapes).polygonCapColor(() => 'rgba(0,0,0,0)').polygonSideColor(() => 'rgba(0,0,0,0)').polygonStrokeColor(() => 'rgba(255,255,255,.35)').polygonAltitude(0.004).polygonsTransitionDuration(0);
-  const mat = globe.globeMaterial(); mat.bumpScale = 8; new THREE.TextureLoader().load('tex/earth-water.png', t => { mat.specularMap = t; mat.specular = new THREE.Color('#5a6b78'); mat.shininess = 18; mat.needsUpdate = true; });
+  const mat = globe.globeMaterial(); mat.bumpScale = 8; new THREE.TextureLoader().load('tex/earth-water.png', t => { mat.specularMap = t; mat.specular = new THREE.Color('#26313a'); mat.shininess = 6; mat.needsUpdate = true; });
   scene.add(globe, new THREE.AmbientLight('#b9c6d6', 1.5)); const sun = new THREE.DirectionalLight('#fff3dc', 2.6); scene.add(sun);
   new THREE.TextureLoader().load('tex/night-sky.png', t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; scene.background = t; });
   const pos = ([lng, lat], alt = 0) => { const p = globe.getCoords(lat, lng, alt); return new V(p.x, p.y, p.z); };
@@ -28,12 +28,12 @@ export function createGlobe(host, { shapes, nameOf, isLand, onPick, onHover }) {
   const near = (c, r) => [c[0] + rand(-r, r) / Math.max(0.35, Math.cos(c[1] * Math.PI / 180)), Math.max(-80, Math.min(80, c[1] + rand(-r, r)))], sea = c => { for (let i = 0; i < 60; i++) { const q = near(c, 8 + i * 0.4); if (!isLand(q)) return q; } return near(c, 4); };
   const span = (a, b) => a.angleTo(b);
   function strike(from, to, stopped, sub, nuclear) {
-    const start = sub ? sea(from.at) : near(from.at, from.r), a = pos(start), b = pos(near(to.at, to.r)), s = span(a, b), c = path(a, b, 0.05 + s * 0.16), life = 2.2 + s * 1.9, size = 0.7 + Math.min(s, 1);
+    const start = sub ? sea(from.at) : near(from.at, from.r), a = pos(start), b = pos(near(to.at, to.r)), s = span(a, b), c = path(a, b, 0.05 + s * 0.16), life = 2.2 + s * 1.9, size = 1.1 + Math.min(s, 1.2);
     if (sub) { ring(a, 4, 1); puff(a, '#e8f6ff', 4, 1.2, { grow: 1.2, glow: false }); } else puff(a, '#ffd08a', 3, 0.6);
     fly(rocket(from.tint), c, life, { size, stop: stopped ? 0.8 : 1, end: p => stopped ? blast(p) : blast(p, nuclear) });
     if (stopped) { const hit = c.getPointAt(0.8), base = b.clone(); setTimeout(() => { if (war) fly(rocket(to.tint), new THREE.CatmullRomCurve3([base, base.clone().lerp(hit, 0.5).multiplyScalar(1.01), hit]), life * 0.32, { size: size * 0.7, flame: '#9fd0ff' }); }, life * 680); }
   }
-  function patrol(from, to) { const a = pos(near(from.at, from.r), 0.01), b = pos(near(to.at, to.r), 0.02), s = span(a, b), life = 5 + s * 3.4; for (const o of [0, 1.7]) { const side = new V().crossVectors(a, b).normalize().multiplyScalar(o), c = path(a.clone().add(side), b.clone().add(side), 0.035 + s * 0.05); fly(jet(from.tint), c, life, { size: 0.55 + Math.min(s, 0.8) * 0.8, every: 0.05, flame: '#ffc98a', stop: 0.96, end: p => Math.random() < 0.5 && blast(p) }); } }
+  function patrol(from, to) { const a = pos(near(from.at, from.r), 0.01), b = pos(near(to.at, to.r), 0.02), s = span(a, b), life = 5 + s * 3.4; for (const o of [0, 1.7]) { const side = new V().crossVectors(a, b).normalize().multiplyScalar(o), c = path(a.clone().add(side), b.clone().add(side), 0.035 + s * 0.05); fly(jet(from.tint), c, life, { size: 0.9 + Math.min(s, 1) * 1.1, every: 0.05, flame: '#ffc98a', stop: 0.96, end: p => Math.random() < 0.5 && blast(p) }); } }
   const clear = () => { for (const x of live) fx.remove(x.obj); live = []; };
   const resize = new ResizeObserver(() => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h); cam.aspect = w / h; cam.fov = w < h ? 58 : 42; cam.updateProjectionMatrix(); }); resize.observe(host);
   let fromCam = null, toCam = null, swing = 1; const look = (at, dist = 300) => { fromCam = cam.position.clone(); toCam = pos(at).setLength(dist); swing = 0; };

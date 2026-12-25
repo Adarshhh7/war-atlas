@@ -19,5 +19,11 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshot.json data/articles.json img
-          git diff --cached --quiet || (git commit -m "Refresh live data" && git pull --rebase && git push)
+          mkdir /tmp/fresh && cp -r --parents data/snapshot.json data/articles.json img /tmp/fresh
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp -r /tmp/fresh/. .
+            git add data/snapshot.json data/articles.json img
+            git diff --cached --quiet && exit 0
+            git commit -qm "Refresh live data" && git push && exit 0
+          done
+          exit 1
