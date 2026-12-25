@@ -1,0 +1,13 @@
+import test from 'node:test'; import assert from 'node:assert'; import { readFileSync } from 'node:fs';
+import { simulate, defenders, strength, humanCost } from '../js/sim.js';
+const j = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url))), data = j('forces.json').countries, { pacts } = j('alliances.json');
+const run = (a, d, x = {}) => simulate({ attacker: a, defender: d, data, ...x });
+test('every alliance member exists in the data', () => { for (const p of pacts) for (const m of p.members) assert.ok(data[m], m); });
+test('odds add up to one and repeat for the same seed', () => { const a = run('France', 'Spain'), b = run('France', 'Spain'); assert.ok(Math.abs(Object.values(a.odds).reduce((x, y) => x + y) - 1) < 1e-9); assert.deepEqual(a.odds, b.odds); });
+test('NATO helps a member that is attacked, but not one that attacks', () => { assert.ok(defenders('Estonia', 'Russia', pacts).join.has('United States')); assert.equal(defenders('Russia', 'Estonia', pacts).join.has('United States'), false); });
+test('an ally of both sides stays out', () => { const r = defenders('Greece', 'Turkey', pacts); assert.equal(r.join.has('United States'), false); assert.ok(r.torn.has('United States')); });
+test('allies make a defender safer', () => { const h = [...defenders('Estonia', 'Russia', pacts).join.keys()]; assert.ok(run('Russia', 'Estonia', { helpD: h }).odds.attacker < run('Russia', 'Estonia').odds.attacker); });
+test('strength ranks the largest forces first', () => { const t = Object.keys(data).sort((a, b) => strength(data[b]) - strength(data[a])); assert.equal(t[0], 'United States'); assert.ok(t.slice(0, 4).includes('China')); });
+test('no nuclear ending without nuclear weapons', () => assert.equal(run('Brazil', 'Argentina').odds.nuclear, 0));
+test('human cost is a range and grows with time', () => { const p = { pop: 1e7, students: 2e6 }; const a = humanCost(p, 3, true), b = humanCost(p, 24, true); assert.ok(a.displaced[0] < a.displaced[1] && a.displaced[1] < b.displaced[1]); });
+test('checked against a real long war: Russia against Ukraine is not a quick, sure win', () => { const r = run('Russia', 'Ukraine'); assert.ok(r.odds.attacker < 0.5); assert.ok(r.odds.stalemate > 0.15); assert.ok(r.months.mid > 18); });

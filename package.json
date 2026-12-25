@@ -1,0 +1,1 @@
+{"name":"war-atlas","private":true,"type":"module","scripts":{"test":"node --test","snapshot":"node scripts/snapshot.mjs"},"devDependencies":{"linkedom":"^0.18.0"}}
