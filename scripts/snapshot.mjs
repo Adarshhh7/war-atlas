@@ -1,5 +1,5 @@
 // Saves the live sources so the site opens fast and still works if a source is down.
-import { writeFileSync, readFileSync, existsSync } from 'node:fs'; import { parseHTML } from 'linkedom'; import * as live from '../js/live.js';
+import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { parseHTML } from 'linkedom'; import * as live from '../js/live.js';
 live.configure({ parse: h => parseHTML(h).document });
 const file = new URL('../data/snapshot.json', import.meta.url), old = existsSync(file) ? JSON.parse(readFileSync(file)) : {}, out = { ...old, at: new Date().toISOString() };
 const need = { personnel: v => Object.keys(v).length > 100, conflicts: v => v.length > 10, news: v => v.length > 0, people: v => Object.keys(v).length > 150 };
@@ -11,4 +11,7 @@ const saved = {}, wait = ms => new Promise(r => setTimeout(r, ms));
 for (let i = 0; i < titles.length; i += 20) for (let t = 1; ; t++) try { await wait(4000); Object.assign(saved, await live.articles(titles.slice(i, i + 20))); break; } catch (e) { if (t === 5) { bad++; console.log('FAILED articles', i, e.message.slice(0, 60)); break; } await wait(15000 * t); }
 const keep = {}; for (const t of titles) if (saved[t] ?? had[t]) keep[t] = saved[t] ?? had[t];
 console.log('articles', Object.keys(keep).length, 'of', titles.length, '; missing:', titles.filter(t => !keep[t]).join(' | ') || 'none', '; no photo:', titles.filter(t => keep[t] && !keep[t].img).join(' | ') || 'none');
-writeFileSync(art, JSON.stringify(keep, null, 0)); writeFileSync(file, JSON.stringify(out)); if (bad) process.exitCode = 1;
+// Photos are saved in the project, each with a link to its author and licence on Wikimedia.
+mkdirSync(new URL('../img/', import.meta.url), { recursive: true }); let got = 0, lost = 0;
+for (const [t, a] of Object.entries(keep)) { if (!a.img) continue; const name = createHash('sha1').update(a.file ?? a.img).digest('hex').slice(0, 12) + (/\.png$/i.test(a.img) ? '.png' : '.jpg'), path = new URL('../img/' + name, import.meta.url); if (!existsSync(path)) { try { await wait(700); const r = await fetch(a.img, { headers: { 'User-Agent': 'war-atlas snapshot (github.com/Adarshhh7/war-atlas)' } }); if (!r.ok) throw new Error(r.status); writeFileSync(path, Buffer.from(await r.arrayBuffer())); got++; } catch (e) { lost++; if (lost < 4) console.log('FAILED photo', t, e.message); if (e.message === '429') await wait(20000); continue; } } a.local = 'img/' + name; }
+console.log('photos saved', got, 'lost', lost, 'usable', Object.values(keep).filter(a => a.local).length); writeFileSync(art, JSON.stringify(keep, null, 0)); writeFileSync(file, JSON.stringify(out)); if (bad) process.exitCode = 1;

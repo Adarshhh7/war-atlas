@@ -12,9 +12,9 @@ const ALIAS = { 'Czech Republic': 'Czechia', 'Democratic Republic of the Congo':
 export async function articles(titles) {
   const out = {};
   for (let i = 0; i < titles.length; i += 20) {
-    const j = await wiki({ action: 'query', prop: 'pageimages|extracts|info', inprop: 'url', exintro: 1, explaintext: 1, exsentences: 2, exlimit: 20, piprop: 'thumbnail', pithumbsize: 500, pilimit: 20, redirects: 1, titles: titles.slice(i, i + 20).join('|') });
+    const j = await wiki({ action: 'query', prop: 'pageimages|extracts|info', inprop: 'url', exintro: 1, explaintext: 1, exsentences: 2, exlimit: 20, piprop: 'thumbnail|name', pithumbsize: 500, pilimit: 20, redirects: 1, titles: titles.slice(i, i + 20).join('|') });
     const back = {}; for (const r of [...(j.query.normalized ?? []), ...(j.query.redirects ?? [])]) (back[r.to] ??= []).push(r.from);
-    for (const p of j.query.pages) { if (p.missing) continue; const v = { title: p.title, text: p.extract ?? '', img: p.thumbnail?.source ?? null, url: p.fullurl }; const names = [p.title]; for (let k = 0; k < names.length; k++) { out[names[k]] = v; names.push(...(back[names[k]] ?? []).filter(x => !names.includes(x))); } }
+    for (const p of j.query.pages) { if (p.missing) continue; const v = { title: p.title, text: p.extract ?? '', img: p.thumbnail?.source ?? null, file: p.pageimage ?? null, url: p.fullurl }; const names = [p.title]; for (let k = 0; k < names.length; k++) { out[names[k]] = v; names.push(...(back[names[k]] ?? []).filter(x => !names.includes(x))); } }
   }
   return out;
 }
