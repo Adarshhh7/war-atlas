@@ -1,0 +1,15 @@
+{"note":"Publicly announced defence treaties, simplified. A treaty here means others may be bound to help a member that is attacked, not one that attacks.",
+"pacts":[
+{"name":"NATO, Article 5","members":["United States","Canada","United Kingdom","France","Germany","Italy","Spain","Portugal","Belgium","Netherlands","Luxembourg","Denmark","Norway","Iceland","Greece","Turkey","Poland","Czechia","Hungary","Slovakia","Slovenia","Romania","Bulgaria","Croatia","Albania","Montenegro","North Macedonia","Estonia","Latvia","Lithuania","Finland","Sweden"]},
+{"name":"EU mutual defence clause","members":["Austria","Belgium","Bulgaria","Croatia","Cyprus","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Ireland","Italy","Latvia","Lithuania","Luxembourg","Netherlands","Poland","Portugal","Romania","Slovakia","Slovenia","Spain","Sweden"]},
+{"name":"US-Japan treaty","members":["United States","Japan"]},
+{"name":"US-South Korea treaty","members":["United States","South Korea"]},
+{"name":"US-Philippines treaty","members":["United States","Philippines"]},
+{"name":"US-Australia (ANZUS)","members":["United States","Australia"]},
+{"name":"Australia-New Zealand (ANZUS)","members":["Australia","New Zealand"]},
+{"name":"Russia-North Korea treaty","members":["Russia","North Korea"]},
+{"name":"China-North Korea treaty","members":["China","North Korea"]},
+{"name":"CSTO","members":["Russia","Belarus","Kazakhstan","Kyrgyzstan","Tajikistan"]},
+{"name":"Saudi Arabia-Pakistan defence agreement","members":["Saudi Arabia","Pakistan"]},
+{"name":"Turkey-Azerbaijan (Shusha Declaration)","members":["Turkey","Azerbaijan"]}],
+"possible":{"Taiwan":["United States","Japan"],"Israel":["United States"],"Ukraine":["Poland","United Kingdom","France","Germany","United States"],"Saudi Arabia":["United States"],"Iran":["Russia"],"India":["France","Russia"],"Pakistan":["China","Turkey"],"South Korea":["Australia"],"Japan":["Australia"],"Moldova":["Romania"],"Armenia":["France"],"Belarus":[],"Serbia":["Russia"],"Venezuela":["Russia"],"Cuba":["Russia"],"Greece":[],"Cyprus":[],"Egypt":["Saudi Arabia"],"United Arab Emirates":["United States","France"],"Qatar":["United States","Turkey"],"Kuwait":["United States"],"Philippines":["Japan","Australia"]}}

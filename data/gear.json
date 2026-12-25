@@ -1,0 +1,911 @@
+{
+"United States": {
+"force": "United States Armed Forces",
+"air": [
+"Lockheed Martin F-35 Lightning II",
+"Lockheed Martin F-22 Raptor"
+],
+"land": [
+"M1 Abrams"
+],
+"sea": [
+"Virginia-class submarine",
+"Gerald R. Ford-class aircraft carrier"
+],
+"special": [
+"United States Navy SEALs",
+"Delta Force"
+]
+},
+"Russia": {
+"force": "Russian Armed Forces",
+"air": [
+"Sukhoi Su-35",
+"Sukhoi Su-57"
+],
+"land": [
+"T-90"
+],
+"sea": [
+"Borei-class submarine"
+],
+"special": [
+"Spetsnaz"
+]
+},
+"China": {
+"force": "People's Liberation Army",
+"air": [
+"Chengdu J-20",
+"Shenyang J-16"
+],
+"land": [
+"Type 99 tank"
+],
+"sea": [
+"Type 094 submarine",
+"Chinese aircraft carrier Fujian"
+],
+"special": [
+"People's Liberation Army special operations forces"
+]
+},
+"India": {
+"force": "Indian Armed Forces",
+"air": [
+"Dassault Rafale",
+"Sukhoi Su-30MKI",
+"HAL Tejas"
+],
+"land": [
+"Arjun (tank)",
+"T-90"
+],
+"sea": [
+"Arihant-class submarine",
+"INS Vikrant (2013)"
+],
+"special": [
+"National Security Guard",
+"MARCOS"
+]
+},
+"Pakistan": {
+"force": "Pakistan Armed Forces",
+"air": [
+"CAC/PAC JF-17 Thunder",
+"Chengdu J-10"
+],
+"land": [
+"Al-Khalid tank"
+],
+"sea": [
+"Agosta-class submarine"
+],
+"special": [
+"Special Service Group"
+]
+},
+"United Kingdom": {
+"force": "British Armed Forces",
+"air": [
+"Eurofighter Typhoon",
+"Lockheed Martin F-35 Lightning II"
+],
+"land": [
+"Challenger 2"
+],
+"sea": [
+"Astute-class submarine",
+"Queen Elizabeth-class aircraft carrier"
+],
+"special": [
+"Special Air Service",
+"Special Boat Service"
+]
+},
+"France": {
+"force": "French Armed Forces",
+"air": [
+"Dassault Rafale"
+],
+"land": [
+"Leclerc tank"
+],
+"sea": [
+"Triomphant-class submarine",
+"French aircraft carrier Charles de Gaulle"
+],
+"special": [
+"1st Marine Infantry Parachute Regiment",
+"Commandos Marine"
+]
+},
+"Germany": {
+"force": "Bundeswehr",
+"air": [
+"Eurofighter Typhoon",
+"Panavia Tornado"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [
+"Type 212A submarine"
+],
+"special": [
+"Kommando Spezialkräfte"
+]
+},
+"Italy": {
+"force": "Italian Armed Forces",
+"air": [
+"Eurofighter Typhoon",
+"Lockheed Martin F-35 Lightning II"
+],
+"land": [
+"Ariete"
+],
+"sea": [
+"Italian aircraft carrier Cavour"
+],
+"special": [
+"9th Parachute Assault Regiment \"Col Moschin\"",
+"COMSUBIN"
+]
+},
+"Spain": {
+"force": "Spanish Armed Forces",
+"air": [
+"Eurofighter Typhoon"
+],
+"land": [
+"Leopard 2E"
+],
+"sea": [
+"S-80 Plus-class submarine"
+],
+"special": [
+"Mando de Operaciones Especiales"
+]
+},
+"Poland": {
+"force": "Polish Armed Forces",
+"air": [
+"General Dynamics F-16 Fighting Falcon",
+"KAI T-50 Golden Eagle"
+],
+"land": [
+"K2 Black Panther"
+],
+"sea": [
+"Kilo-class submarine"
+],
+"special": [
+"GROM"
+]
+},
+"Sweden": {
+"force": "Swedish Armed Forces",
+"air": [
+"Saab JAS 39 Gripen"
+],
+"land": [
+"Stridsvagn 122",
+"Combat Vehicle 90"
+],
+"sea": [
+"Gotland-class submarine",
+"Visby-class corvette"
+],
+"special": [
+"Särskilda operationsgruppen"
+]
+},
+"Norway": {
+"force": "Norwegian Armed Forces",
+"air": [
+"Lockheed Martin F-35 Lightning II"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [
+"Ula-class submarine",
+"Fridtjof Nansen-class frigate"
+],
+"special": [
+"Forsvarets Spesialkommando",
+"Marinejegerkommandoen"
+]
+},
+"Finland": {
+"force": "Finnish Defence Forces",
+"air": [
+"McDonnell Douglas F/A-18 Hornet",
+"Lockheed Martin F-35 Lightning II"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [
+"Hamina-class missile boat"
+],
+"special": [
+"Utti Jaeger Regiment"
+]
+},
+"Denmark": {
+"force": "Danish Defence",
+"air": [
+"Lockheed Martin F-35 Lightning II"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [
+"Iver Huitfeldt-class frigate"
+],
+"special": [
+"Jaeger Corps (Denmark)",
+"Frogman Corps (Denmark)"
+]
+},
+"Netherlands": {
+"force": "Netherlands Armed Forces",
+"air": [
+"Lockheed Martin F-35 Lightning II"
+],
+"land": [
+"Combat Vehicle 90"
+],
+"sea": [
+"Walrus-class submarine"
+],
+"special": [
+"Korps Commandotroepen"
+]
+},
+"Belgium": {
+"force": "Belgian Armed Forces",
+"air": [
+"General Dynamics F-16 Fighting Falcon",
+"Lockheed Martin F-35 Lightning II"
+],
+"land": [
+"Mowag Piranha"
+],
+"sea": [
+"Karel Doorman-class frigate"
+],
+"special": [
+"Special Forces Group (Belgium)"
+]
+},
+"Portugal": {
+"force": "Portuguese Armed Forces",
+"air": [
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [
+"Type 214 submarine"
+],
+"special": [
+"Comandos (Portugal)"
+]
+},
+"Greece": {
+"force": "Hellenic Armed Forces",
+"air": [
+"Dassault Rafale",
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [
+"Type 214 submarine"
+],
+"special": [
+"Special forces of Greece"
+]
+},
+"Turkey": {
+"force": "Turkish Armed Forces",
+"air": [
+"General Dynamics F-16 Fighting Falcon",
+"TAI TF Kaan"
+],
+"land": [
+"Altay (main battle tank)"
+],
+"sea": [
+"TCG Anadolu",
+"Reis-class submarine"
+],
+"special": [
+"Special Forces Command (Turkey)"
+]
+},
+"Ukraine": {
+"force": "Armed Forces of Ukraine",
+"air": [
+"Mikoyan MiG-29",
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"T-64"
+],
+"sea": [
+"Magura V5"
+],
+"special": [
+"Special Operations Forces (Ukraine)"
+]
+},
+"Romania": {
+"force": "Romanian Armed Forces",
+"air": [
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"TR-85"
+],
+"sea": [
+"Type 22 frigate"
+],
+"special": [
+"Romanian special forces"
+]
+},
+"Czechia": {
+"force": "Czech Armed Forces",
+"air": [
+"Saab JAS 39 Gripen"
+],
+"land": [
+"T-72"
+],
+"sea": [],
+"special": [
+"601st Special Forces Group"
+]
+},
+"Hungary": {
+"force": "Hungarian Defence Forces",
+"air": [
+"Saab JAS 39 Gripen"
+],
+"land": [
+"Leopard 2",
+"Lynx (Rheinmetall armoured fighting vehicle)"
+],
+"sea": [],
+"special": []
+},
+"Switzerland": {
+"force": "Swiss Armed Forces",
+"air": [
+"McDonnell Douglas F/A-18 Hornet"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [],
+"special": [
+"Army Reconnaissance Detachment 10"
+]
+},
+"Austria": {
+"force": "Austrian Armed Forces",
+"air": [
+"Eurofighter Typhoon"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [],
+"special": [
+"Jagdkommando"
+]
+},
+"Israel": {
+"force": "Israel Defense Forces",
+"air": [
+"Lockheed Martin F-35 Lightning II Israeli procurement",
+"McDonnell Douglas F-15E Strike Eagle"
+],
+"land": [
+"Merkava"
+],
+"sea": [
+"Dolphin-class submarine"
+],
+"special": [
+"Sayeret Matkal",
+"Shayetet 13"
+]
+},
+"Iran": {
+"force": "Islamic Republic of Iran Armed Forces",
+"air": [
+"Grumman F-14 Tomcat"
+],
+"land": [
+"Karrar (tank)"
+],
+"sea": [
+"Ghadir-class submarine"
+],
+"special": [
+"Quds Force"
+]
+},
+"Saudi Arabia": {
+"force": "Armed Forces of Saudi Arabia",
+"air": [
+"McDonnell Douglas F-15E Strike Eagle",
+"Eurofighter Typhoon"
+],
+"land": [
+"M1 Abrams"
+],
+"sea": [
+"Al Riyadh-class frigate"
+],
+"special": []
+},
+"United Arab Emirates": {
+"force": "United Arab Emirates Armed Forces",
+"air": [
+"General Dynamics F-16 Fighting Falcon",
+"Dassault Mirage 2000"
+],
+"land": [
+"Leclerc tank"
+],
+"sea": [
+"Baynunah-class corvette"
+],
+"special": []
+},
+"Egypt": {
+"force": "Egyptian Armed Forces",
+"air": [
+"Dassault Rafale",
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"M1 Abrams"
+],
+"sea": [
+"Type 209 submarine",
+"Mistral-class landing helicopter dock"
+],
+"special": [
+"Unit 777"
+]
+},
+"Algeria": {
+"force": "Algerian People's National Armed Forces",
+"air": [
+"Sukhoi Su-30"
+],
+"land": [
+"T-90"
+],
+"sea": [
+"Kilo-class submarine"
+],
+"special": []
+},
+"Morocco": {
+"force": "Royal Moroccan Armed Forces",
+"air": [
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"M1 Abrams"
+],
+"sea": [
+"FREMM multipurpose frigate"
+],
+"special": []
+},
+"Iraq": {
+"force": "Iraqi Armed Forces",
+"air": [
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"M1 Abrams"
+],
+"sea": [],
+"special": [
+"Iraqi Counter Terrorism Service"
+]
+},
+"Jordan": {
+"force": "Jordanian Armed Forces",
+"air": [
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"Challenger 1"
+],
+"sea": [],
+"special": []
+},
+"South Korea": {
+"force": "Republic of Korea Armed Forces",
+"air": [
+"KAI KF-21 Boramae",
+"Lockheed Martin F-35 Lightning II"
+],
+"land": [
+"K2 Black Panther"
+],
+"sea": [
+"Dosan Ahn Changho-class submarine"
+],
+"special": [
+"Republic of Korea Navy Special Warfare Flotilla"
+]
+},
+"North Korea": {
+"force": "Korean People's Army",
+"air": [
+"Mikoyan MiG-29"
+],
+"land": [
+"Pokpung-ho"
+],
+"sea": [
+"Sinpo-class submarine"
+],
+"special": [
+"North Korean Special Operations Force"
+]
+},
+"Japan": {
+"force": "Japan Self-Defense Forces",
+"air": [
+"Mitsubishi F-15J",
+"Mitsubishi F-2"
+],
+"land": [
+"Type 10"
+],
+"sea": [
+"Sōryū-class submarine",
+"Izumo-class multi-purpose destroyer"
+],
+"special": [
+"Special Forces Group (Japan)"
+]
+},
+"Taiwan": {
+"force": "Republic of China Armed Forces",
+"air": [
+"AIDC F-CK-1 Ching-kuo",
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"M1 Abrams"
+],
+"sea": [
+"ROCS Hai Kun"
+],
+"special": []
+},
+"Vietnam": {
+"force": "People's Army of Vietnam",
+"air": [
+"Sukhoi Su-30"
+],
+"land": [
+"T-90"
+],
+"sea": [
+"Kilo-class submarine"
+],
+"special": []
+},
+"Indonesia": {
+"force": "Indonesian National Armed Forces",
+"air": [
+"Dassault Rafale",
+"Sukhoi Su-30"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [
+"Nagapasa-class submarine"
+],
+"special": [
+"Kopassus"
+]
+},
+"Philippines": {
+"force": "Armed Forces of the Philippines",
+"air": [
+"KAI T-50 Golden Eagle"
+],
+"land": [
+"Sabrah light tank"
+],
+"sea": [
+"Jose Rizal-class frigate"
+],
+"special": [
+"Naval Special Operations Command"
+]
+},
+"Thailand": {
+"force": "Royal Thai Armed Forces",
+"air": [
+"Saab JAS 39 Gripen"
+],
+"land": [
+"VT-4"
+],
+"sea": [
+"HTMS Chakri Naruebet"
+],
+"special": []
+},
+"Malaysia": {
+"force": "Malaysian Armed Forces",
+"air": [
+"Sukhoi Su-30MKM"
+],
+"land": [
+"PT-91 Twardy"
+],
+"sea": [
+"Scorpène-class submarine"
+],
+"special": [
+"PASKAL"
+]
+},
+"Singapore": {
+"force": "Singapore Armed Forces",
+"air": [
+"McDonnell Douglas F-15E Strike Eagle"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [
+"Type 218SG submarine"
+],
+"special": []
+},
+"Australia": {
+"force": "Australian Defence Force",
+"air": [
+"Lockheed Martin F-35 Lightning II",
+"Boeing F/A-18E/F Super Hornet"
+],
+"land": [
+"M1 Abrams"
+],
+"sea": [
+"Collins-class submarine"
+],
+"special": [
+"Special Air Service Regiment"
+]
+},
+"New Zealand": {
+"force": "New Zealand Defence Force",
+"air": [
+"Boeing P-8 Poseidon"
+],
+"land": [
+"LAV III"
+],
+"sea": [
+"Anzac-class frigate"
+],
+"special": [
+"New Zealand Special Air Service"
+]
+},
+"Canada": {
+"force": "Canadian Armed Forces",
+"air": [
+"McDonnell Douglas CF-18 Hornet"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [
+"Victoria-class submarine"
+],
+"special": [
+"Joint Task Force 2"
+]
+},
+"Mexico": {
+"force": "Mexican Armed Forces",
+"air": [
+"Northrop F-5"
+],
+"land": [
+"DN series armored vehicles"
+],
+"sea": [
+"ARM Reformador"
+],
+"special": []
+},
+"Brazil": {
+"force": "Brazilian Armed Forces",
+"air": [
+"Saab JAS 39 Gripen"
+],
+"land": [
+"Leopard 1"
+],
+"sea": [
+"Riachuelo-class submarine"
+],
+"special": []
+},
+"Argentina": {
+"force": "Armed Forces of the Argentine Republic",
+"air": [
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"Tanque Argentino Mediano"
+],
+"sea": [
+"TR-1700-class submarine"
+],
+"special": []
+},
+"Chile": {
+"force": "Chilean Armed Forces",
+"air": [
+"General Dynamics F-16 Fighting Falcon"
+],
+"land": [
+"Leopard 2"
+],
+"sea": [
+"Scorpène-class submarine"
+],
+"special": []
+},
+"Colombia": {
+"force": "Military Forces of Colombia",
+"air": [
+"IAI Kfir"
+],
+"land": [],
+"sea": [
+"Type 209 submarine"
+],
+"special": []
+},
+"South Africa": {
+"force": "South African National Defence Force",
+"air": [
+"Saab JAS 39 Gripen"
+],
+"land": [
+"Olifant (tank)"
+],
+"sea": [
+"Heroine-class submarine"
+],
+"special": [
+"South African Special Forces Brigade"
+]
+},
+"Nigeria": {
+"force": "Nigerian Armed Forces",
+"air": [
+"CAC/PAC JF-17 Thunder"
+],
+"land": [
+"T-72"
+],
+"sea": [
+"NNS Aradu (F89)"
+],
+"special": []
+},
+"Ethiopia": {
+"force": "Ethiopian National Defense Force",
+"air": [
+"Sukhoi Su-27"
+],
+"land": [
+"T-72"
+],
+"sea": [],
+"special": []
+},
+"Venezuela": {
+"force": "National Bolivarian Armed Forces of Venezuela",
+"air": [
+"Sukhoi Su-30"
+],
+"land": [
+"T-72"
+],
+"sea": [
+"Type 209 submarine"
+],
+"special": []
+},
+"Belarus": {
+"force": "Armed Forces of Belarus",
+"air": [
+"Sukhoi Su-30"
+],
+"land": [
+"T-72"
+],
+"sea": [],
+"special": []
+},
+"Azerbaijan": {
+"force": "Azerbaijani Armed Forces",
+"air": [
+"Mikoyan MiG-29"
+],
+"land": [
+"T-90"
+],
+"sea": [],
+"special": []
+},
+"Myanmar": {
+"force": "Tatmadaw",
+"air": [
+"CAC/PAC JF-17 Thunder"
+],
+"land": [
+"T-72"
+],
+"sea": [
+"UMS Minye Theinkhathu"
+],
+"special": []
+},
+"Bangladesh": {
+"force": "Bangladesh Armed Forces",
+"air": [
+"Mikoyan MiG-29"
+],
+"land": [
+"VT-5"
+],
+"sea": [
+"Type 035 submarine"
+],
+"special": []
+},
+"Peru": {
+"force": "Peruvian Armed Forces",
+"air": [
+"Dassault Mirage 2000"
+],
+"land": [
+"T-55"
+],
+"sea": [
+"Type 209 submarine"
+],
+"special": []
+}
+}
