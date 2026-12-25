@@ -18,7 +18,8 @@ A public website: click any country to see its published military strength, equi
 - [x] 3 War simulator with tests
 - [x] 4 Live sources and scheduled refresh
 - [x] 5 Globe and flat map, country page, war room, human impact
-- [ ] 6 Tested in a browser, published
+- [x] 6 Tested in a browser, private preview published
+- [ ] 7 Public website on GitHub Pages (needs owner to approve a public repository)
 
 ## Ideas from the owner (add here, finish the current step first)
 - Education, students, hospitals, shelters, mental health, medicine, resources
