@@ -45,7 +45,7 @@ const quality = r => Math.exp(0.42 * Math.sqrt(-2 * Math.log(1 - r())) * Math.co
 function one(s, nukeA, nukeD, risk, r) {
   let a = 1, d = 1; const path = [[1, 1]], qa = quality(r), qd = quality(r);
   for (let m = 1; m <= MAX; m++) {
-    const dug = 0.05 / (1 + m / 9), x = s.A * a * qa, y = s.D * d * qd, share = s.ecoA / (s.ecoA + s.ecoD);
+    const dug = 0.05 / (1 + m / 6), x = s.A * Math.sqrt(a) * qa, y = s.D * Math.sqrt(d) * qd, share = s.ecoA / (s.ecoA + s.ecoD);
     a = clamp(a - dug * clamp((y / x) ** 0.8, 0.1, 6) * (0.6 + 0.8 * r()) + 0.021 * share * a, 0, 1);
     d = clamp(d - dug * clamp((x / y) ** 0.8, 0.1, 6) * (0.6 + 0.8 * r()) + 0.021 * (1 - share) * d, 0, 1);
     path.push([a, d]);
