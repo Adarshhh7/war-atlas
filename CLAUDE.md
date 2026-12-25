@@ -16,7 +16,7 @@ A public website: click any country to see its published military strength, equi
 - [x] 1 Project memory and repository
 - [x] 2 Data: forces, alliances, equipment, armed groups
 - [x] 3 War simulator with tests
-- [ ] 4 Live sources and scheduled refresh
+- [x] 4 Live sources and scheduled refresh
 - [ ] 5 Globe and flat map, country page, war room, human impact
 - [ ] 6 Tested in a browser, published
 
