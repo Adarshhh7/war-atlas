@@ -2,7 +2,7 @@ name: Refresh live data
 on:
   schedule: [{ cron: '17 */6 * * *' }]
   workflow_dispatch:
-  push: { paths: ['js/live.js', 'scripts/**', 'data/gear.json', '.github/workflows/refresh.yml'] }
+  push: { paths: ['js/live.js', 'scripts/**', 'data/gear.json', 'data/groups.json', '.github/workflows/refresh.yml'] }
 permissions: { contents: write }
 concurrency: refresh
 jobs:
@@ -19,5 +19,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshot.json
+          git add data/snapshot.json data/articles.json
           git diff --cached --quiet || (git commit -m "Refresh live data" && git pull --rebase && git push)
