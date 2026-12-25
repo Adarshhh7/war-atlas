@@ -68,3 +68,10 @@ export async function people(iso = 'all') {
 export function mentions(items, country) { const extra = { 'United States': /\b(United States|U\.S\.|US|American)\b/, 'United Kingdom': /\b(United Kingdom|UK|British)\b/, Russia: /\bRussian?\b/, Ukraine: /\bUkrain/, Israel: /\bIsraeli?\b/, Iran: /\bIran/, Pakistan: /\bPakistan/, China: /\b(China|Chinese)\b/ }; const re = extra[country] ?? new RegExp('\\b' + country.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); return items.filter(i => re.test(i.text)); }
 // Countries already in the war news have less to send elsewhere: 4% per report, at most 30%.
 export function busy(items, names) { const o = {}; for (const n of names) { const k = mentions(items, n).length; if (k) o[n] = Math.min(0.3, 0.04 * k); } return o; }
+// The same story as told by news outlets in different countries. Source: the GDELT Project.
+export const STORIES = [['Russia and Ukraine', '(russia ukraine) ceasefire'], ['Iran and Israel', 'iran israel war'], ['Yemen and the Red Sea', 'houthi yemen'], ['China and Taiwan', 'china taiwan military'], ['Sudan', 'sudan war']];
+export async function headlines(query) {
+  const j = await get('https://api.gdeltproject.org/api/v2/doc/doc?' + new URLSearchParams({ query: query + ' sourcelang:english', mode: 'artlist', format: 'json', maxrecords: 100, timespan: '3d', sort: 'hybridrel' })), seen = new Set(), out = [];
+  for (const a of j.articles ?? []) { const c = a.sourcecountry; if (!c || seen.has(c) || !a.title) continue; seen.add(c); out.push({ country: c, title: a.title.replace(/\s+([,.:;!?'’%])/g, '$1').replace(/\s*[|]\s.*$/, ''), site: a.domain, url: a.url, date: (a.seendate ?? '').replace(/^(\d{4})(\d\d)(\d\d).*/, '$1-$2-$3') }); }
+  return out;
+}

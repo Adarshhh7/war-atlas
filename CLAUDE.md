@@ -24,8 +24,14 @@ A public website: click any country to see its published military strength, equi
 - Education, students, hospitals, shelters, mental health, medicine, resources
 - Armed groups designated as terrorist, in their own section
 - Photos of jets, tanks, submarines and special forces
+- Realistic 3D Earth, moving jets and missiles, interceptions and blasts (js/globe.js)
+- Few words, picture first. It must not look machine-made.
+- News section: the same story told by outlets in different countries
+- Shelters and safety advice; effect on air, water, land and food
+- Google's own 3D map: needs the owner's paid Google Maps key, so not used
 
 ## Known limits
 - Tank, jet and submarine counts are published about once a year.
 - Some multirole jets are counted by the source as attack aircraft, so a few countries show 0 fighters.
+- Real submarines and combat jets hide their positions, so the battle is an illustration, never tracking.
 - Sleeper cells: no reliable public data exists, so they are not shown.

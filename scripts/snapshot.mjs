@@ -2,6 +2,8 @@
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { parseHTML } from 'linkedom'; import * as live from '../js/live.js';
 live.configure({ parse: h => parseHTML(h).document });
 const file = new URL('../data/snapshot.json', import.meta.url), old = existsSync(file) ? JSON.parse(readFileSync(file)) : {}, out = { ...old, at: new Date().toISOString() };
+out.stories ??= {};
+for (const [name, q] of live.STORIES) for (let t = 1; t < 5; t++) try { await new Promise(r => setTimeout(r, 6500 * t)); const h = await live.headlines(q); if (h.length > 2) out.stories[name] = h; console.log('ok headlines', name, h.length); break; } catch (e) { console.log('FAILED headlines', name, e.message.slice(0, 80)); }
 const need = { personnel: v => Object.keys(v).length > 100, conflicts: v => v.length > 10, news: v => v.length > 0, people: v => Object.keys(v).length > 150 };
 let bad = 0;
 for (const k of Object.keys(need)) try { const v = await live[k](); const n = v.length ?? Object.keys(v).length; if (!need[k](v)) throw new Error('only ' + n + ' rows'); out[k] = v; console.log('ok', k, n); } catch (e) { bad++; console.log('FAILED', k, e.message); }

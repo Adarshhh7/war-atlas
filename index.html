@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>War Atlas</title>
-<meta name="claude:search" content="An interactive world globe of published military strength. Click a country to see its forces, equipment, people and news; choose a second country to run a simulated war with allies, odds, duration and human cost. A geopolitical war simulator and world military map on a dark sea-green staff map.">
+<meta name="claude:search" content="An interactive world globe of published military strength. Click a country to see its forces, equipment, people and news; choose a second country to run a simulated war with allies, odds, duration and human cost. A geopolitical war simulator and world military map on a realistic 3D Earth with animated missiles, jets and interceptions.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Click a country to see its published military strength, then simulate a war and see its human cost.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css"></head><body>
 <header><h1>War Atlas</h1>
-<nav aria-label="Sections"><button id="nav-map" aria-pressed="true">Country</button><button id="nav-news" aria-pressed="false">War news</button><button id="nav-groups" aria-pressed="false">Armed groups</button><button id="nav-about" aria-pressed="false">How it works</button></nav>
+<nav aria-label="Sections"><button id="nav-map" aria-pressed="true">Country</button><button id="nav-news" aria-pressed="false">News</button><button id="nav-groups" aria-pressed="false">Armed groups</button><button id="nav-about" aria-pressed="false">How it works</button></nav>
 <form id="find"><label for="q" class="vh">Find a country</label><input id="q" list="names" placeholder="Find a country" autocomplete="off"><datalist id="names"></datalist></form></header>
-<main><section id="stage" aria-label="World map"><canvas id="map" tabindex="0" aria-label="World map. Use the search box to choose a country by keyboard."></canvas>
+<main><section id="stage" aria-label="World map"><div id="earth"></div><canvas id="map" tabindex="0" aria-label="World map. Use the search box to choose a country by keyboard."></canvas>
 <p id="hint">Choose a country</p><div id="tip" hidden></div>
 <div id="tools"><button id="globe" aria-pressed="true">Globe</button><button id="flat" aria-pressed="false">Flat map</button><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></div>
 <p id="fresh">Loading data</p></section>

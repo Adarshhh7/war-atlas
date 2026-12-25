@@ -46,9 +46,7 @@
 "Type 094 submarine",
 "Chinese aircraft carrier Fujian"
 ],
-"special": [
-"People's Liberation Army special operations forces"
-]
+"special": []
 },
 "India": {
 "force": "Indian Armed Forces",
@@ -150,7 +148,6 @@
 "Italian aircraft carrier Cavour"
 ],
 "special": [
-"9th Parachute Assault Regiment \"Col Moschin\"",
 "COMSUBIN"
 ]
 },
@@ -165,9 +162,7 @@
 "sea": [
 "S-80 Plus-class submarine"
 ],
-"special": [
-"Mando de Operaciones Especiales"
-]
+"special": []
 },
 "Poland": {
 "force": "Polish Armed Forces",
@@ -293,9 +288,7 @@
 "sea": [
 "Type 214 submarine"
 ],
-"special": [
-"Comandos (Portugal)"
-]
+"special": []
 },
 "Greece": {
 "force": "Hellenic Armed Forces",
@@ -309,9 +302,7 @@
 "sea": [
 "Type 214 submarine"
 ],
-"special": [
-"Special forces of Greece"
-]
+"special": []
 },
 "Turkey": {
 "force": "Turkish Armed Forces",
@@ -339,9 +330,7 @@
 "land": [
 "T-64"
 ],
-"sea": [
-"Magura V5"
-],
+"sea": [],
 "special": [
 "Special Operations Forces (Ukraine)"
 ]
@@ -357,9 +346,7 @@
 "sea": [
 "Type 22 frigate"
 ],
-"special": [
-"Romanian special forces"
-]
+"special": []
 },
 "Czechia": {
 "force": "Czech Armed Forces",
@@ -566,9 +553,7 @@
 "sea": [
 "Sinpo-class submarine"
 ],
-"special": [
-"North Korean Special Operations Force"
-]
+"special": []
 },
 "Japan": {
 "force": "Japan Self-Defense Forces",
@@ -737,12 +722,8 @@
 "air": [
 "Northrop F-5"
 ],
-"land": [
-"DN series armored vehicles"
-],
-"sea": [
-"ARM Reformador"
-],
+"land": [],
+"sea": [],
 "special": []
 },
 "Brazil": {
