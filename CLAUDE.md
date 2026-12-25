@@ -17,7 +17,7 @@ A public website: click any country to see its published military strength, equi
 - [x] 2 Data: forces, alliances, equipment, armed groups
 - [x] 3 War simulator with tests
 - [x] 4 Live sources and scheduled refresh
-- [ ] 5 Globe and flat map, country page, war room, human impact
+- [x] 5 Globe and flat map, country page, war room, human impact
 - [ ] 6 Tested in a browser, published
 
 ## Ideas from the owner (add here, finish the current step first)
@@ -35,3 +35,8 @@ A public website: click any country to see its published military strength, equi
 - Some multirole jets are counted by the source as attack aircraft, so a few countries show 0 fighters.
 - Real submarines and combat jets hide their positions, so the battle is an illustration, never tracking.
 - Sleeper cells: no reliable public data exists, so they are not shown.
+
+## Decisions
+- GitHub Actions refreshes data every 6 hours and saves photos in img/, each with a credit link. GDELT limits requests, so a visitor's browser also asks for headlines.
+- The simulator is calibrated against Russia-Ukraine only. Keep that test passing.
+- Repository is private until the owner says to make it public. GitHub Pages on a free plan needs a public repository.

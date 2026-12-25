@@ -69,9 +69,10 @@ export function mentions(items, country) { const extra = { 'United States': /\b(
 // Countries already in the war news have less to send elsewhere: 4% per report, at most 30%.
 export function busy(items, names) { const o = {}; for (const n of names) { const k = mentions(items, n).length; if (k) o[n] = Math.min(0.3, 0.04 * k); } return o; }
 // The same story as told by news outlets in different countries. Source: the GDELT Project.
-export const STORIES = [['Russia and Ukraine', '(russia ukraine) ceasefire'], ['Iran and Israel', 'iran israel war'], ['Yemen and the Red Sea', 'houthi yemen'], ['China and Taiwan', 'china taiwan military'], ['Sudan', 'sudan war']];
-export async function headlines(query) {
+export const STORIES = [['Russia and Ukraine', 'russia ukraine ceasefire', /russia|ukrain|putin|zelensk|kyiv|moscow/i], ['Iran and Israel', 'iran israel war', /iran|tehran|hormuz/i], ['Yemen and the Red Sea', 'houthi yemen', /houthi|yemen|red sea/i], ['China and Taiwan', 'china taiwan military', /taiwan|taipei/i], ['Sudan', 'sudan war', /sudan|darfur|khartoum/i]];
+export const about = (story, title) => STORIES.find(s => s[0] === story)?.[2].test(title);
+export async function headlines([story, query]) {
   const j = await get('https://api.gdeltproject.org/api/v2/doc/doc?' + new URLSearchParams({ query: query + ' sourcelang:english', mode: 'artlist', format: 'json', maxrecords: 100, timespan: '3d', sort: 'hybridrel' })), seen = new Set(), out = [];
-  for (const a of j.articles ?? []) { const c = a.sourcecountry; if (!c || seen.has(c) || !a.title) continue; seen.add(c); out.push({ country: c, title: a.title.replace(/\s+([,.:;!?'’%])/g, '$1').replace(/\s*[|]\s.*$/, ''), site: a.domain, url: a.url, date: (a.seendate ?? '').replace(/^(\d{4})(\d\d)(\d\d).*/, '$1-$2-$3') }); }
+  for (const a of j.articles ?? []) { const c = a.sourcecountry; if (!c || seen.has(c) || !a.title || !about(story, a.title)) continue; seen.add(c); out.push({ country: c, title: a.title.replace(/\s+([,.:;!?'’%])/g, '$1').replace(/\s*[|]\s.*$/, ''), site: a.domain, url: a.url, date: (a.seendate ?? '').replace(/^(\d{4})(\d\d)(\d\d).*/, '$1-$2-$3') }); }
   return out;
 }
